@@ -48,7 +48,8 @@
     "sharp": "^0.35.5"
   },
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.7": "^11.0.10"
+    "minimatch@>=7.0.0 <11.0.7": "^11.0.10",
+    "tar@<8.1.0": "^8.1.0"
   },
   "productName": "EvEX-MPP",
   "desktopName": "evex-mpp.desktop",
