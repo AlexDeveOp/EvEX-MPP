@@ -7,8 +7,17 @@ Spanish summary / resumen en español: [README.es.md](README.es.md).
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-12-08
+
 ### Fixed
 - Pop-up notifications: on Windows a pop-up sometimes could not be closed, and clicking its close button did nothing until the app was restarted, usually after the computer had been asleep ([#139](https://github.com/AlexDeveOp/EvEX-MPP/issues/139)). It is the same Chromium problem as the mini window in [#129](https://github.com/AlexDeveOp/EvEX-MPP/issues/129): the mouse press is lost and only the release arrives, so there is never a click. A release without its press now does what the click would have done (close with ✕, or open the notification). A pop-up whose page has died is now removed instead of staying on screen.
+
+### Changed
+- Release notes now link the VirusTotal report of the installer and the portable version.
+
+### Security
+- Updated Electron to 45.6.1, with the latest Chromium security fixes.
+- Build tools only (nothing inside the app): `tar` raised to 8.1.0 and `minimatch` to 11.0.10, closing the Dependabot alerts.
 
 ## [0.12.1] - 2026-11-25
 
@@ -422,7 +431,8 @@ First release published from the public repository; the application itself is un
 - Themes, color editor, fonts, backgrounds, message styles, animated emoji and custom emoji.
 - Local history with search, mentions and keywords, message correction, IRC-style commands.
 
-[Unreleased]: https://github.com/AlexDeveOp/EvEX-MPP/compare/v0.12.1...HEAD
+[Unreleased]: https://github.com/AlexDeveOp/EvEX-MPP/compare/v0.12.2...HEAD
+[0.12.2]: https://github.com/AlexDeveOp/EvEX-MPP/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/AlexDeveOp/EvEX-MPP/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/AlexDeveOp/EvEX-MPP/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/AlexDeveOp/EvEX-MPP/compare/v0.10.0...v0.11.0
