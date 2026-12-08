@@ -96,7 +96,13 @@ export class BrowserWindow {
     this.handlers = {};
     this.destroyed = false;
     // executeJavaScript responde con BrowserWindow.executeResult(código) si un test lo pone.
-    this.webContents = { send: () => {}, executeJavaScript: async (code) => BrowserWindow.executeResult?.(code) };
+    // webContents.emit(evento, ...) dispara lo registrado con webContents.on (p. ej. render-process-gone).
+    const wc = { handlers: {} };
+    wc.send = () => {};
+    wc.executeJavaScript = async (code) => BrowserWindow.executeResult?.(code);
+    wc.on = (event, fn) => (wc.handlers[event] = fn);
+    wc.emit = (event, ...args) => wc.handlers[event]?.(...args);
+    this.webContents = wc;
     BrowserWindow.created.push(this);
   }
   setAlwaysOnTop() {}

@@ -7,6 +7,9 @@ Spanish summary / resumen en español: [README.es.md](README.es.md).
 
 ## [Unreleased]
 
+### Fixed
+- Pop-up notifications: on Windows a pop-up sometimes could not be closed, and clicking its close button did nothing until the app was restarted, usually after the computer had been asleep ([#139](https://github.com/AlexDeveOp/EvEX-MPP/issues/139)). It is the same Chromium problem as the mini window in [#129](https://github.com/AlexDeveOp/EvEX-MPP/issues/129): the mouse press is lost and only the release arrives, so there is never a click. A release without its press now does what the click would have done (close with ✕, or open the notification). A pop-up whose page has died is now removed instead of staying on screen.
+
 ## [0.12.1] - 2026-11-25
 
 ### Fixed

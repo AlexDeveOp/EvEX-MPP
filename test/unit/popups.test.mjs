@@ -109,3 +109,13 @@ test("el aviso antes del formup obedece solo a su opción, aunque los pings se q
   assert.equal(isSticky({ kind: "message", sticky: true }, false), true);
   assert.equal(isSticky({ kind: "message" }, true), false);
 });
+
+test("una burbuja cuya página muere (p. ej. tras suspender) se quita en vez de quedarse sin poder cerrarla (#139)", () => {
+  setPlatform("win32");
+  const id = showPopup({ kind: "ping", title: "Ping", text: "Formup" });
+  const win = BrowserWindow.created.at(-1);
+  assert.ok(id && !win.isDestroyed());
+  win.webContents.emit("render-process-gone", {}, { reason: "crashed" });
+  assert.equal(win.isDestroyed(), true);
+  closeAllPopups();
+});

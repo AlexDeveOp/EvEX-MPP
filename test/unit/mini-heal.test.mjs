@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createMiniHeal, createIdleWake, IDLE_WAKE_AFTER_S, HEAL_DELAY_MS, HEAL_QUICK_MS, HEAL_MIN_GAP_MS } from "../../src/main/mini-heal.js";
-import { createLostPressDetector } from "../../src/renderer/js/mini-lost-press.js";
+import { createLostPressDetector } from "../../src/renderer/js/lost-press.js";
 
 function setup() {
   const env = { time: 100000, timers: [], rebuilt: [], logs: [] };
@@ -84,6 +84,15 @@ test("clics perdidos: avisa al primer «soltar» sin su «pulsar» (tras apagars
   // Otros botones no cuentan.
   d.up({ button: 2 });
   assert.equal(lost, 1);
+});
+
+test("clics perdidos: el aviso trae el «soltar» huérfano, para que la burbuja haga lo que habría hecho el clic (#139)", () => {
+  const seen = [];
+  const d = createLostPressDetector((e) => seen.push(e.target));
+  d.up({ button: 0, target: "close" });
+  d.down({ button: 0, target: "card" });
+  d.up({ button: 0, target: "card" });
+  assert.deepEqual(seen, ["close"]);
 });
 
 test("mini-heal: al desbloquear o volver de suspensión se recrea enseguida, antes de que se toque", () => {

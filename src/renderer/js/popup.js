@@ -1,6 +1,7 @@
 import { t } from "./i18n.js";
 import { shadeForWhite } from "./contrast.js";
 import { spaceAfterLeadingInvisible } from "./invisible.js";
+import { createLostPressDetector } from "./lost-press.js";
 // Contenido de una burbuja de notificación. Los datos llegan ya preparados desde la ventana principal.
 const id = new URLSearchParams(location.search).get("id");
 const call = (ch, ...a) => window.evex.call(ch, ...a);
@@ -65,10 +66,28 @@ async function init() {
   card.append(head, body);
 
   card.addEventListener("click", () => call("popup:click", id));
+  ready = true;
   card.addEventListener("mouseenter", () => call("popup:hover", id, true));
   card.addEventListener("mouseleave", () => call("popup:hover", id, false));
   requestAnimationFrame(() => call("popup:size", id, card.getBoundingClientRect().height + 4));
 }
 
-window.evex.on("popup-close", () => card.classList.add("out"));
+// ---------- clics perdidos (#139) ----------
+// Tras volver de suspensión o apagarse los monitores, Chromium en Windows puede tragarse el «pulsar» del ratón y
+// entregar solo el «soltar»: nunca hay «click» y la burbuja no se puede cerrar (ver lost-press.js). Ese «soltar»
+// huérfano hace lo que habría hecho el clic: cerrar con la ✕ o abrir el aviso con el resto de la burbuja.
+let ready = false;
+let closing = false;
+const lostPress = createLostPressDetector((e) => {
+  if (!ready || closing || !(e.target instanceof Element) || !card.contains(e.target)) return;
+  closing = true;
+  call(e.target.closest(".close") ? "popup:close" : "popup:click", id);
+});
+addEventListener("pointerdown", (e) => lostPress.down(e), true);
+addEventListener("pointerup", (e) => lostPress.up(e), true);
+
+window.evex.on("popup-close", () => {
+  closing = true;
+  card.classList.add("out");
+});
 init();
