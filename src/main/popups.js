@@ -175,6 +175,12 @@ function showCustomPopup(id, data) {
     if (!popups.length) stack = null;
     layout();
   });
+  // Si la página de la burbuja muere (p. ej. al volver de suspensión), ya no puede cerrarse con la ✕: se quita (#139).
+  // El aviso sigue en la app (vista de pings, bandeja).
+  win.webContents.on?.("render-process-gone", (_e, details) => {
+    console.log(`[popups] la burbuja ${id} se ha quedado sin página (${details?.reason}): se cierra`);
+    closePopup(id, true);
+  });
   win.loadURL(`app://evex/popup.html?id=${id}`);
   win.once("ready-to-show", () => {
     layout();

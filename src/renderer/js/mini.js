@@ -3,7 +3,7 @@
 // datos (o el tic de cada segundo) entre pulsar y soltar.
 import { t, currentLang } from "./i18n.js";
 import { fleetCountdown, timeAgo } from "./countdown.js";
-import { createLostPressDetector } from "./mini-lost-press.js";
+import { createLostPressDetector } from "./lost-press.js";
 
 const call = (ch, ...a) => window.evex.call(ch, ...a);
 const root = document.getElementById("mini");
