@@ -4,7 +4,7 @@ import { placeBounds, rememberBounds, fitBounds, clampOpacity, validRect, MINI_D
 import { S } from "../../src/renderer/js/state.js";
 import { pingsConv } from "../../src/renderer/js/convs.js";
 import { miniState } from "../../src/renderer/js/mini-feed.js";
-import { countdownText, timeAgo } from "../../src/renderer/js/countdown.js";
+import { countdownText, timeAgo, refreshAgo } from "../../src/renderer/js/countdown.js";
 import { TEST_SETTINGS } from "./helpers.mjs";
 
 const primary = { id: 1, workArea: { x: 0, y: 0, width: 1920, height: 1040 } };
@@ -139,4 +139,16 @@ test("cerrar y abrir seguido: el «closed» tardío de la ventana vieja no deja 
   assert.equal(isMiniOpen(), false, "y se puede cerrar");
   assert.equal(b.destroyed, true);
   assert.deepEqual(changes, [true, false, true, false]);
+});
+
+test("refreshAgo pone al día las etiquetas «hace X» ya pintadas (un ping viejo no sigue diciendo «ahora»)", () => {
+  const at = Date.UTC(2026, 11, 18, 18, 4);
+  const el = (ts, text) => ({ dataset: { ago: String(ts) }, textContent: text });
+  const recent = el(at - 85 * 60e3, "hace 6 min");
+  const older = el(at - 130 * 60e3, "ahora");
+  const broken = el(NaN, "x");
+  refreshAgo({ querySelectorAll: (sel) => (assert.equal(sel, "time[data-ago]"), [recent, older, broken]) }, at);
+  assert.equal(recent.textContent, "hace 1 h");
+  assert.equal(older.textContent, "hace 2 h");
+  assert.equal(broken.textContent, "x", "sin hora válida no se toca");
 });

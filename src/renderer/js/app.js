@@ -15,6 +15,7 @@ import { ingestMessage, openConv, closeConv, activate, getConv, systemMessage, m
 import { topicErrorText, topicChangedText, selfRightsText } from "./room-admin.js";
 import { showRecoveredPings } from "./ping-recovery.js";
 import { startFormupWatch } from "./formup.js";
+import { refreshAgo, AGO_REFRESH_MS } from "./countdown.js";
 import { initMiniFeed } from "./mini-feed.js";
 import { initCapture } from "./capture.js";
 import { windowFocused as ttsWindowFocused } from "./tts.js";
@@ -438,6 +439,8 @@ function startEveClock() {
   };
   tick();
   setInterval(tick, 1000);
+  // «hace X» de los pings y las menciones (ver refreshAgo).
+  setInterval(() => refreshAgo(document), AGO_REFRESH_MS);
 }
 
 function bindTitlebar() {
