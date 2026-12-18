@@ -301,7 +301,7 @@ export function mentionCard(it, onOpen) {
       multi ? h("span", { class: "mention-acc muted" }, account(it.accountId)?.alias || "") : null,
       h("span", { class: "mention-nick", style: { color: nickColor(it.nick) } }, it.nick),
       rule ? h("span", { class: "kw-tag", title: t("Regla por palabra clave") }, ruleLabel(rule)) : null,
-      h("time", { class: "mention-ago", title: fmtTimes(it.ts) }, timeAgo(it.ts)),
+      h("time", { class: "mention-ago", title: fmtTimes(it.ts), dataset: { ago: String(it.ts) } }, timeAgo(it.ts)),
     ),
     h("div", { class: "mention-body msg-body", html: formatBody(it.body, { mentionWords: words, rules: highlightRules("rooms") }).html }),
     h(

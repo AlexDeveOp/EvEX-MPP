@@ -222,7 +222,7 @@ export function pingCard(m, opts = {}) {
       p.footer ? h("span", { class: "ping-group", title: t("Destinatarios") }, p.footer.to) : null,
       srpEnabled() ? statusChip(m) : null,
       srpEnabled() ? deadlineChip(m) : null,
-      h("time", { class: "ping-time", title: fmtTimes(m.ts) }, timeAgo(m.ts)),
+      h("time", { class: "ping-time", title: fmtTimes(m.ts), dataset: { ago: String(m.ts) } }, timeAgo(m.ts)),
     ),
     p.fields.length
       ? h(

@@ -7,6 +7,9 @@ Spanish summary / resumen en español: [README.es.md](README.es.md).
 
 ## [Unreleased]
 
+### Fixed
+- Fleet pings and Mentions: the "… ago" label at the top right of each card never updated while the view stayed open, so a ping from two hours earlier could still say "now" or "6 min ago" (the local and EVE times at the bottom were right). The labels now update every 30 seconds ([#147](https://github.com/AlexDeveOp/EvEX-MPP/issues/147)).
+
 ## [0.12.2] - 2026-12-08
 
 ### Fixed

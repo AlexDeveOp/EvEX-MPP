@@ -25,6 +25,18 @@ export function timeAgo(ts, now = Date.now()) {
   return t("hace {n} d", { n: Math.floor(s / 86400) });
 }
 
+// Las etiquetas «hace X» se pintan con la tarjeta y la vista no se vuelve a pintar mientras está abierta: un ping de
+// hace dos horas seguía diciendo «ahora». Cada etiqueta lleva su hora en data-ago y refreshAgo las pone al día.
+export const AGO_REFRESH_MS = 30e3;
+export function refreshAgo(root, now = Date.now()) {
+  for (const el of root.querySelectorAll("time[data-ago]")) {
+    const ts = Number(el.dataset.ago);
+    if (!Number.isFinite(ts)) continue;
+    const text = timeAgo(ts, now);
+    if (el.textContent !== text) el.textContent = text;
+  }
+}
+
 // Cuenta atrás corta de una flota del calendario (agenda y mini ventana).
 // «en 2 h 14 min», «en 25 min», «en 2 d», «¡ahora!» (hasta 15 min después).
 export function fleetCountdown(at, now = Date.now()) {
